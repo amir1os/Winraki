@@ -1,3 +1,4 @@
+
 name: Build APK
 
 on:
@@ -20,12 +21,10 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y unzip file
-          python -m pip install --upgrade pip
-          pip install gdown
+          pip install --upgrade gdown
 
       - name: Download rakiwin.zip
         run: |
-          set -e
           gdown --fuzzy "https://drive.google.com/file/d/1dU8a0qcL7lfFI8MXkuHmtOYjlVVFgk8i/view" -O rakiwin.zip
           test -s rakiwin.zip
           ls -lh rakiwin.zip
@@ -39,7 +38,6 @@ jobs:
         run: |
           mkdir -p output
           unzip -q rakiwin.zip -d output
-          echo "Extraction completed"
           find output -maxdepth 3 -type f | head -100
 
       - name: Upload Artifact
